@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Suivi épargne</title>
+<meta name="theme-color" content="#c8371e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Épargne">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--ink:light-dark(#141210,#ece8e2);--panel:light-dark(#fff,#221f1c);--line:light-dark(#cfc9c0,#3a352f);--mut:light-dark(#5f5951,#a59d92);--acc:#c8371e;--good:light-dark(#1f6b3a,#6cc28a)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+main{max-width:1240px;margin:0 auto;padding:calc(16px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) calc(48px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left))}
+h1{font-size:clamp(32px,6vw,48px);line-height:1.05;font-weight:800;margin:0}
+h2{font-size:22px;line-height:1.2;margin:0 0 10px}
+.mut{color:var(--mut);font-size:14px}
+input{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:8px 10px;width:100%;min-height:44px}
+input:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+button{font:inherit;font-size:15px;font-weight:600;min-height:44px;padding:8px 16px;border-radius:6px;border:1px solid var(--ink);background:var(--panel);color:var(--ink);cursor:pointer}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:9em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:8.5em;margin-inline-start:-9em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<main>
+
+<style>
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:8px 24px;border-bottom:3px solid var(--ink);padding-bottom:12px}
+#etat{font-size:14px;color:var(--mut)}
+</style>
+<header>
+  <div>
+    <h1>Mon épargne, mois par mois</h1>
+    <p class="mut" style="margin:6px 0 0">PEA et Livret A · plan 2027–2029 à 7 %/an, hors primes</p>
+  </div>
+  <div id="etat"></div>
+</header>
+
+<style>
+.chiffres{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));border-bottom:1px solid var(--line)}
+.chiffres div{padding:16px 16px 16px 0;border-right:1px solid var(--line)}
+.chiffres div:last-child{border-right:0}
+.chiffres b{display:block;font-size:clamp(26px,4vw,36px);line-height:1.1;font-weight:800}
+.chiffres small{font-size:14px;color:var(--mut)}
+.barre{height:8px;background:var(--line);border-radius:4px;margin-top:8px;overflow:hidden}
+.barre i{display:block;height:100%;background:var(--acc);width:0}
+</style>
+<section class="chiffres">
+  <div><small>PEA</small><b id="c-pea">—</b><small id="c-pea-e"></small></div>
+  <div><small>Livret A</small><b id="c-liv">—</b><small id="c-liv-o"></small><div class="barre"><i id="c-liv-b"></i></div></div>
+  <div><small>Total</small><b id="c-tot">—</b><small id="c-date"></small></div>
+  <div><small>PEA prévu mi-2029</small><b id="c-fin">—</b><small>si le plan est tenu</small></div>
+</section>
+
+<style>
+.graph{background:var(--panel);border:1px solid var(--line);margin-top:20px;padding:16px}
+#svg{width:100%;height:240px;display:block}
+.leg{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:14px;color:var(--mut);margin-top:6px}
+.leg span::before{content:"";display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:6px;background:var(--mut)}
+.leg .r::before{background:var(--acc);height:4px}
+</style>
+<section class="graph">
+  <h2>Valeur du PEA : plan et réel</h2>
+  <svg id="svg" role="img" aria-label="Courbe du PEA prévu et réel"></svg>
+  <div class="leg"><span>Plan</span><span class="r">Réel saisi</span></div>
+</section>
+
+<style>
+.reg{margin-top:28px}
+table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line)}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;vertical-align:middle}
+th{font-size:13px;font-weight:600;color:var(--mut);border-bottom:2px solid var(--ink);background:var(--bg)}
+th:first-child,td:first-child{text-align:left}
+td:first-child{font-weight:700;white-space:nowrap}
+td input{max-width:130px;text-align:right;margin-left:auto;display:block}
+tr.now td{background:light-dark(#fbf1ee,#2c201c)}
+tr.now td:first-child{box-shadow:inset 4px 0 var(--acc)}
+.pos{color:var(--good);font-weight:600}.neg{color:var(--acc);font-weight:600}
+@media(max-width:600px){td input{max-width:none;margin:0;text-align:left}}
+</style>
+<section class="reg">
+  <h2>Registre mensuel</h2>
+  <p class="mut" style="margin:-4px 0 12px">Saisis la valeur de chaque compte en fin de mois. Tout est enregistré sur ton téléphone.</p>
+  <table class="stack">
+    <thead><tr><th>Mois</th><th>À verser PEA</th><th>À verser livret</th><th>PEA prévu</th><th>PEA réel</th><th>Livret prévu</th><th>Livret réel</th><th>Écart PEA</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+</section>
+
+<style>
+details{margin-top:28px;background:var(--panel);border:1px solid var(--line);padding:14px 16px}
+summary{font-weight:700;cursor:pointer;min-height:28px}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;margin-top:12px}
+.form label{font-size:14px;color:var(--mut);display:grid;gap:4px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+</style>
+<details>
+  <summary>Réglages du plan</summary>
+  <div class="form">
+    <label>PEA au départ (déc. 2026)<input id="s-pea0" type="number" inputmode="decimal"></label>
+    <label>Livret A au départ<input id="s-liv0" type="number" inputmode="decimal"></label>
+    <label>PEA / mois, janv.–juin 2027<input id="s-v1" type="number" inputmode="decimal"></label>
+    <label>Livret / mois, janv.–juin 2027<input id="s-l1" type="number" inputmode="decimal"></label>
+    <label>Épargne totale / mois dès juil. 2027<input id="s-v2" type="number" inputmode="decimal"></label>
+    <label>Dont livret dès juil. 2027<input id="s-l2" type="number" inputmode="decimal"></label>
+    <label>Objectif Livret A<input id="s-obj" type="number" inputmode="decimal"></label>
+    <label>Rendement annuel PEA (%)<input id="s-taux" type="number" inputmode="decimal" step="0.5"></label>
+  </div>
+  <p class="mut">Une fois l'objectif du livret atteint, tout part sur le PEA. Le rendement de 7 % est une moyenne historique, pas une garantie.</p>
+</details>
+
+<details>
+  <summary>Sauvegarde</summary>
+  <p class="mut">Les données restent sur ce téléphone. Exporte une sauvegarde de temps en temps, ou pour me l'envoyer quand on fait le point.</p>
+  <div class="btns">
+    <button id="b-exp" type="button">Exporter (.json)</button>
+    <button id="b-copy" type="button">Copier les données</button>
+    <button id="b-imp" type="button">Importer une sauvegarde</button>
+    <input id="f-imp" type="file" accept="application/json,.json" hidden>
+  </div>
+</details>
+
+</main>
+
+<script>
+{
+const KEY='suivi-epargne-v1';
+const DEF={pea0:700,liv0:100,v1:0,l1:400,v2:650,l2:650,obj:3000,taux:7};
+let cfg={...DEF},reel={};
+const $=i=>document.getElementById(i);
+const MO=['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
+const months=[];for(let y=2027,m=1;months.length<30;){months.push(y+'-'+String(m).padStart(2,'0'));if(++m>12){m=1;y++}}
+const lab=k=>{const[y,m]=k.split('-');return MO[m-1]+' '+y};
+const eur=n=>n==null||!isFinite(n)?'—':Math.round(n).toLocaleString('fr-FR')+' €';
+const num=v=>{if(v===''||v==null)return null;const n=Number(String(v).replace(',','.'));return isFinite(n)?n:null};
+const d=new Date();const cur=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');
+const etat=t=>{$('etat').textContent=t};
+
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s){cfg={...DEF,...(s.cfg||{})};reel=s.reel||{}}}catch(e){etat('Lecture des données impossible')}}
+function save(msg){try{localStorage.setItem(KEY,JSON.stringify({cfg,reel}));etat(msg||'Enregistré')}catch(e){etat("Échec de l'enregistrement")}}
+
+function plan(){
+  let p=+cfg.pea0,l=+cfg.liv0;const r=(1+cfg.taux/100)**(1/12)-1;
+  return months.map(k=>{
+    const ete=k>='2027-07',tot=ete?+cfg.v2:+cfg.v1+ +cfg.l1,want=ete?+cfg.l2:+cfg.l1;
+    const vl=Math.min(want,Math.max(0,cfg.obj-l)),vp=tot-vl;
+    p=p*(1+r)+vp;l+=vl;return{k,vp,vl,p,l};
+  });
+}
+
+$('rows').innerHTML=months.map(k=>`<tr${k===cur?' class="now"':''}><td>${lab(k)}</td><td id="vp-${k}"></td><td id="vl-${k}"></td><td id="pp-${k}"></td><td><input id="pea-${k}" type="number" inputmode="decimal" aria-label="PEA réel ${lab(k)}"></td><td id="pl-${k}"></td><td><input id="liv-${k}" type="number" inputmode="decimal" aria-label="Livret réel ${lab(k)}"></td><td id="ec-${k}"></td></tr>`).join('');
+
+function render(){
+  const P=plan();
+  P.forEach(x=>{
+    $('vp-'+x.k).textContent=eur(x.vp);$('vl-'+x.k).textContent=x.vl?eur(x.vl):'—';
+    $('pp-'+x.k).textContent=eur(x.p);$('pl-'+x.k).textContent=eur(x.l);
+    const r=reel[x.k]||{};
+    for(const f of['pea','liv']){const el=$(f+'-'+x.k);if(document.activeElement!==el)el.value=r[f]??''}
+    const ec=$('ec-'+x.k);
+    if(r.pea!=null){const e=r.pea-x.p;ec.textContent=(e>=0?'+':'−')+eur(Math.abs(e));ec.className=e>=0?'pos':'neg'}else{ec.textContent='';ec.className=''}
+  });
+  let lp=null,ll=null,lk=null;
+  for(const k of months){const r=reel[k];if(r&&(r.pea!=null||r.liv!=null)){if(r.pea!=null)lp=r.pea;if(r.liv!=null)ll=r.liv;lk=k}}
+  const pea=lp??+cfg.pea0,liv=ll??+cfg.liv0;
+  $('c-pea').textContent=eur(pea);$('c-liv').textContent=eur(liv);$('c-tot').textContent=eur(pea+liv);
+  $('c-date').textContent=lk?'à fin '+lab(lk):'valeurs de départ';
+  $('c-liv-o').textContent='objectif '+eur(cfg.obj);
+  $('c-liv-b').style.width=Math.min(100,liv/cfg.obj*100)+'%';
+  const pk=lk&&P.find(x=>x.k===lk);
+  $('c-pea-e').textContent=pk&&lp!=null?(lp>=pk.p?'en avance de ':'en retard de ')+eur(Math.abs(lp-pk.p)):cfg.taux+' %/an prévus';
+  $('c-fin').textContent=eur(P[P.length-1].p);
+  draw();
+}
+
+const svg=$('svg');
+function draw(){
+  const W=svg.clientWidth||600,H=240,pl=52,pr=10,pt=10,pb=26,P=plan();
+  const pts=P.map((x,i)=>({i,p:x.p,r:reel[x.k]?.pea}));
+  const max=Math.max(...pts.map(x=>Math.max(x.p,x.r||0)))*1.08||1;
+  const X=i=>pl+(W-pl-pr)*i/(months.length-1),Y=v=>pt+(H-pt-pb)*(1-v/max);
+  let s='';
+  for(let g=0;g<=4;g++){const v=max*g/4,y=Y(v);s+=`<line x1="${pl}" x2="${W-pr}" y1="${y}" y2="${y}" stroke="currentColor" opacity=".12"/><text x="${pl-6}" y="${y+4}" text-anchor="end" font-size="12" fill="currentColor" opacity=".6">${Math.round(v/1000)} k€</text>`}
+  [0,12,24].forEach(i=>{s+=`<text x="${X(i)}" y="${H-6}" font-size="12" fill="currentColor" opacity=".6" text-anchor="${i?'middle':'start'}">${lab(months[i])}</text>`});
+  s+=`<polyline fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="6 5" opacity=".55" points="${pts.map(x=>X(x.i)+','+Y(x.p)).join(' ')}"/>`;
+  const rr=pts.filter(x=>x.r!=null);
+  if(rr.length>1)s+=`<polyline fill="none" stroke="#c8371e" stroke-width="3" points="${rr.map(x=>X(x.i)+','+Y(x.r)).join(' ')}"/>`;
+  rr.forEach(x=>s+=`<circle cx="${X(x.i)}" cy="${Y(x.r)}" r="4" fill="#c8371e"/>`);
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=s;
+}
+const ro=new ResizeObserver(draw);ro.observe(svg);
+
+const S={'s-pea0':'pea0','s-liv0':'liv0','s-v1':'v1','s-l1':'l1','s-v2':'v2','s-l2':'l2','s-obj':'obj','s-taux':'taux'};
+function fillCfg(){for(const[id,k]of Object.entries(S)){const el=$(id);if(document.activeElement!==el)el.value=cfg[k]??''}}
+
+document.addEventListener('change',e=>{
+  const el=e.target;
+  if(S[el.id]){const n=num(el.value);if(n==null)return;cfg[S[el.id]]=n;save('Réglages enregistrés');render();return}
+  const m=el.id.match(/^(pea|liv)-(\d{4}-\d{2})$/);if(!m)return;
+  const k=m[2],r={...(reel[k]||{})};r[m[1]]=num(el.value);
+  if(r.pea==null&&r.liv==null)delete reel[k];else reel[k]=r;
+  save('Enregistré · '+lab(k));render();
+});
+
+const dump=()=>JSON.stringify({app:'suivi-epargne',version:1,date:new Date().toLocaleDateString('fr-FR'),cfg,reel},null,2);
+$('b-exp').addEventListener('click',()=>{
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([dump()],{type:'application/json'}));
+  a.download='suivi-epargne-'+cur+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);etat('Sauvegarde exportée');
+});
+$('b-copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(dump());etat('Données copiées')}catch(e){etat('Copie impossible ici')}});
+$('b-imp').addEventListener('click',()=>$('f-imp').click());
+$('f-imp').addEventListener('change',async e=>{
+  const f=e.target.files[0];if(!f)return;
+  try{const s=JSON.parse(await f.text());if(s.app!=='suivi-epargne')throw 0;cfg={...DEF,...(s.cfg||{})};reel=s.reel||{};save('Sauvegarde importée');fillCfg();render()}
+  catch(err){etat('Fichier non reconnu')}
+  e.target.value='';
+});
+
+load();fillCfg();render();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>
