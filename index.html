@@ -12,22 +12,29 @@
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--ink:light-dark(#141210,#ece8e2);--panel:light-dark(#fff,#221f1c);--line:light-dark(#cfc9c0,#3a352f);--mut:light-dark(#5f5951,#a59d92);--acc:#c8371e;--good:light-dark(#1f6b3a,#6cc28a)}
+:root{color-scheme:light dark;
+--bg:light-dark(#efebe5,#141210);--ink:light-dark(#1a1714,#efeae3);--panel:light-dark(#ffffff,#1f1c19);--soft:light-dark(#f6f3ef,#28241f);
+--line:light-dark(#e2ddd5,#34302a);--mut:light-dark(#6e675e,#a39b90);--acc:#c8371e;--good:light-dark(#1f7a45,#6cc28a);--gold:#e2a530;
+--sh:0 1px 2px rgb(0 0 0/.05),0 6px 20px rgb(40 25 10/.06);--r:16px}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
-main{max-width:1000px;margin:0 auto;padding:calc(16px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) calc(96px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left))}
-h1{font-size:clamp(32px,7vw,46px);line-height:1.05;font-weight:800;margin:0}
-h2{font-size:22px;line-height:1.2;margin:0 0 10px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Schibsted Grotesk",system-ui,-apple-system,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+main{max-width:760px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) calc(110px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left))}
+h2{font-size:19px;line-height:1.25;margin:0 0 12px;font-weight:700}
 .mut{color:var(--mut);font-size:14px}
-input{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:8px 10px;width:100%;min-height:44px}
-input:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
-button{font:inherit;font-size:15px;font-weight:600;min-height:44px;padding:8px 16px;border-radius:6px;border:1px solid var(--ink);background:var(--panel);color:var(--ink);cursor:pointer}
-.pos{color:var(--good);font-weight:600}.neg{color:var(--acc);font-weight:600}
+.card{background:var(--panel);border-radius:var(--r);box-shadow:var(--sh);padding:18px;margin-top:14px}
+input{font:inherit;font-size:16px;color:var(--ink);background:var(--soft);border:1.5px solid transparent;border-radius:10px;padding:9px 12px;width:100%;min-height:44px;transition:border-color .15s,background .15s}
+input:focus{outline:none;border-color:var(--acc);background:var(--panel)}
+button{font:inherit;font-size:15px;font-weight:600;min-height:44px;padding:9px 16px;border-radius:12px;border:0;background:var(--soft);color:var(--ink);cursor:pointer}
+button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.pos{color:var(--good);font-weight:700}.neg{color:var(--acc);font-weight:700}
+.num{font-variant-numeric:tabular-nums}
 [hidden]{display:none!important}
+@keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+section:not([hidden]){animation:up .28s ease-out}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:9em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:8.5em;margin-inline-start:-9em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+@media(max-width:600px){.stack thead{display:none}.stack td::before{content:attr(data-l);color:var(--mut)}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -35,67 +42,101 @@ button{font:inherit;font-size:15px;font-weight:600;min-height:44px;padding:8px 1
 <main>
 
 <style>
-header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:6px 24px;border-bottom:3px solid var(--ink);padding-bottom:12px;margin-bottom:16px}
-#etat{font-size:14px;color:var(--mut);min-height:22px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:6px 2px 4px}
+header h1{font-size:30px;line-height:1.1;font-weight:800;margin:0;letter-spacing:-.01em}
+header p{margin:2px 0 0}
+#etat{font-size:13px;font-weight:600;color:var(--good);background:var(--panel);border-radius:99px;padding:6px 12px;box-shadow:var(--sh);opacity:0;transform:translateY(-4px);transition:.2s;white-space:nowrap}
+#etat.on{opacity:1;transform:none}
 </style>
 <header>
   <div>
     <h1 id="titre">Mon épargne</h1>
-    <p class="mut" id="sous" style="margin:6px 0 0">PEA et Livret A · plan 2027–2029 à 7 %/an, hors primes</p>
+    <p class="mut" id="sous">PEA et Livret A · hors primes</p>
   </div>
-  <div id="etat"></div>
+  <div id="etat" role="status"></div>
 </header>
 
 <style>
-.chiffres{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--line)}
-.chiffres div{padding:14px 12px 14px 0;border-bottom:1px solid var(--line)}
-.chiffres div:nth-child(odd){border-right:1px solid var(--line)}
-.chiffres div:nth-child(even){padding-left:12px}
-.chiffres b{display:block;font-size:clamp(24px,6vw,34px);line-height:1.1;font-weight:800}
-.chiffres small{font-size:14px;color:var(--mut)}
-.barre{height:8px;background:var(--line);border-radius:4px;margin-top:8px;overflow:hidden}
-.barre i{display:block;height:100%;background:var(--acc);width:0}
-.graph{background:var(--panel);border:1px solid var(--line);margin-top:20px;padding:16px}
-#svg{width:100%;height:240px;display:block}
-.leg{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:14px;color:var(--mut);margin-top:6px}
-.leg span::before{content:"";display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:6px;background:var(--mut)}
-.leg .r::before{background:var(--acc);height:4px}
-.ce-mois{margin-top:20px;background:var(--ink);color:var(--bg);padding:16px}
-.ce-mois h2{color:inherit;font-size:18px}
-.ce-mois p{margin:0}
-.ce-mois b{font-size:22px}
+.hero{margin-top:12px;border-radius:22px;padding:22px 20px 20px;color:#fff;background:radial-gradient(120% 140% at 100% 0%,#e8664a 0%,#c8371e 45%,#8f2414 100%);box-shadow:0 12px 30px rgb(200 55 30/.28);position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-40px;top:-40px;width:180px;height:180px;border-radius:50%;background:rgb(255 255 255/.08)}
+.hero small{display:block;font-size:14px;opacity:.85}
+.big{font-size:clamp(40px,12vw,56px);font-weight:800;line-height:1.05;letter-spacing:-.02em;margin:4px 0 2px}
+.sub{font-size:14px;opacity:.85}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px;position:relative;z-index:1}
+.split>div{background:rgb(255 255 255/.14);border-radius:14px;padding:12px 14px}
+.split b{display:block;font-size:22px;font-weight:800;line-height:1.15}
+.split .barre{height:6px;background:rgb(255 255 255/.25);border-radius:3px;margin-top:8px;overflow:hidden}
+.split .barre i{display:block;height:100%;background:#fff;border-radius:3px;width:0;transition:width .5s}
+.split em{font-style:normal;font-size:13px;opacity:.85;display:block}
+.mois{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pill{background:var(--soft);border-radius:14px;padding:12px 14px}
+.pill small{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mut)}
+.pill small::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c)}
+.pill b{display:block;font-size:24px;font-weight:800;margin-top:2px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.duo small{font-size:13px;color:var(--mut);display:block}
+.duo b{display:block;font-size:24px;font-weight:800;line-height:1.15;margin-top:2px}
+#svg{width:100%;height:220px;display:block;margin-top:4px}
+.leg{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:13px;color:var(--mut);margin-top:6px}
+.leg span::before{content:"";display:inline-block;width:16px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px;background:var(--acc);opacity:.45}
+.leg .r::before{opacity:1}
 </style>
 <section id="v-accueil">
-  <div class="chiffres">
-    <div><small>PEA</small><b id="c-pea">—</b><small id="c-pea-e"></small></div>
-    <div><small>Livret A</small><b id="c-liv">—</b><small id="c-liv-o"></small><div class="barre"><i id="c-liv-b"></i></div></div>
-    <div><small>Total</small><b id="c-tot">—</b><small id="c-date"></small></div>
-    <div><small>PEA prévu mi-2029</small><b id="c-fin">—</b><small>si le plan est tenu</small></div>
+  <div class="hero">
+    <small>Total épargné</small>
+    <div class="big num" id="c-tot">—</div>
+    <div class="sub" id="c-date"></div>
+    <div class="split">
+      <div><em>PEA</em><b class="num" id="c-pea">—</b><em id="c-pea-e"></em></div>
+      <div><em>Livret A</em><b class="num" id="c-liv">—</b><div class="barre"><i id="c-liv-b"></i></div><em id="c-liv-o" style="margin-top:4px"></em></div>
+    </div>
   </div>
-  <div class="ce-mois">
+
+  <div class="card">
     <h2 id="cm-t">Ce mois-ci</h2>
-    <p id="cm-p"></p>
+    <div class="mois" id="cm-p"></div>
   </div>
-  <div class="graph">
-    <h2>Valeur du PEA : plan et réel</h2>
+
+  <div class="duo">
+    <div class="card"><small>PEA prévu mi-2029</small><b class="num" id="c-fin">—</b><small>si le plan est tenu</small></div>
+    <div class="card"><small>Livret de sécurité</small><b class="num" id="c-sec">—</b><small id="c-sec-d"></small></div>
+  </div>
+
+  <div class="card">
+    <h2>Évolution du PEA</h2>
     <svg id="svg" role="img" aria-label="Courbe du PEA prévu et réel"></svg>
-    <div class="leg"><span>Plan</span><span class="r">Réel saisi</span></div>
+    <div class="leg"><span>Plan à 7 %/an</span><span class="r">Réel saisi</span></div>
   </div>
 </section>
 
 <style>
-table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line)}
-th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;vertical-align:middle}
-th{font-size:13px;font-weight:600;color:var(--mut);border-bottom:2px solid var(--ink);background:var(--bg)}
+.reg-tip{display:flex;gap:10px;align-items:flex-start;background:var(--panel);border-radius:var(--r);box-shadow:var(--sh);padding:14px 16px;margin-top:12px;font-size:14px;color:var(--mut)}
+.reg-tip svg{flex:none;width:20px;height:20px;stroke:var(--acc);fill:none;stroke-width:2;margin-top:1px}
+table{width:100%;border-collapse:separate;border-spacing:0;margin-top:14px;background:var(--panel);border-radius:var(--r);box-shadow:var(--sh);overflow:hidden}
+th,td{padding:10px 12px;text-align:right;vertical-align:middle;border-bottom:1px solid var(--line)}
+th{font-size:12px;font-weight:600;color:var(--mut);background:var(--soft)}
 th:first-child,td:first-child{text-align:left}
 td:first-child{font-weight:700;white-space:nowrap}
-td input{max-width:130px;text-align:right;margin-left:auto;display:block}
-tr.now td{background:light-dark(#fbf1ee,#2c201c)}
-tr.now td:first-child{box-shadow:inset 4px 0 var(--acc)}
-@media(max-width:600px){td input{max-width:none;margin:0;text-align:left}}
+tbody tr:last-child td{border-bottom:0}
+td input{max-width:120px;text-align:right;margin-left:auto;display:block}
+tr.now td{background:light-dark(#fdf0ec,#2b1d19)}
+tr.now td:first-child{color:var(--acc)}
+@media(max-width:600px){
+  table{background:none;box-shadow:none;border-radius:0;overflow:visible}
+  .stack tbody{display:grid;gap:10px}
+  .stack tr{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;background:var(--panel);border-radius:var(--r);box-shadow:var(--sh);padding:14px 16px}
+  .stack td{border:0;padding:0;text-align:left;display:flex;flex-direction:column;font-size:15px;background:none!important}
+  .stack td::before{font-size:12px;font-weight:500}
+  .stack td:first-child{grid-column:1/-1;font-size:17px;flex-direction:row;align-items:center;justify-content:space-between;margin-bottom:4px}
+  .stack td:first-child::before{display:none}
+  .stack td:empty{display:none}
+  .stack td input{max-width:none;margin:2px 0 0;text-align:left}
+  tr.now{box-shadow:0 0 0 2px var(--acc),var(--sh)}
+  tr.now td:first-child::after{content:"Ce mois-ci";font-size:12px;font-weight:600;color:#fff;background:var(--acc);border-radius:99px;padding:2px 10px}
+}
 </style>
 <section id="v-registre" hidden>
-  <p class="mut" style="margin:0 0 12px">Saisis la valeur de chaque compte en fin de mois. Tout est enregistré sur ton téléphone.</p>
+  <div class="reg-tip"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg><span>En fin de mois, note la valeur de ton PEA et de ton Livret A. L'écart avec le plan se calcule tout seul.</span></div>
   <table class="stack">
     <thead><tr><th>Mois</th><th>À verser PEA</th><th>À verser livret</th><th>PEA prévu</th><th>PEA réel</th><th>Livret prévu</th><th>Livret réel</th><th>Écart PEA</th></tr></thead>
     <tbody id="rows"></tbody>
@@ -103,68 +144,81 @@ tr.now td:first-child{box-shadow:inset 4px 0 var(--acc)}
 </section>
 
 <style>
-.bilan{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--line);margin-bottom:20px}
-.bilan div{padding:12px 12px 12px 0;border-bottom:1px solid var(--line)}
-.bilan div:nth-child(even){border-right:1px solid var(--line)}
-.bilan div:nth-child(odd):not(.gros){padding-left:12px}
-.bilan b{display:block;font-size:clamp(22px,5.5vw,30px);line-height:1.1;font-weight:800}
-.bilan small{font-size:14px;color:var(--mut)}
-.bilan .gros{grid-column:1/-1}
-.bilan .gros b{font-size:clamp(30px,8vw,42px)}
-.rev{display:grid;grid-template-columns:minmax(0,1fr) 140px;gap:10px;align-items:center;background:var(--panel);border:1px solid var(--line);padding:12px;margin-bottom:16px}
+.bhero{margin-top:12px;border-radius:22px;padding:22px 20px 20px;background:#1f1b18;color:#f3eee7;box-shadow:0 12px 30px rgb(0 0 0/.18)}
+:root[data-theme=dark] .bhero,.bhero{border:1px solid rgb(255 255 255/.06)}
+.bhero small{display:block;font-size:14px;opacity:.75}
+.bhero .big.neg{color:#ff8a70}
+.bhero .sub{opacity:.75}
+.bhero .split>div{background:rgb(255 255 255/.08)}
+.bhero .split em{opacity:.7}
+.rev{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .rev label{font-weight:700}
-.dep{display:grid;gap:8px}
-.ligne{display:grid;grid-template-columns:minmax(0,1fr) 110px 64px;gap:8px;align-items:center;background:var(--panel);border:1px solid var(--line);padding:10px}
-.ligne .fin{grid-column:1/-1;display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mut)}
-.ligne .fin input{max-width:170px;min-height:38px;padding:4px 8px;font-size:15px}
-.ligne button{padding:0;border-color:var(--line);color:var(--acc);font-size:15px}
-.ligne.termine{opacity:.55}
-.add{margin-top:12px;width:100%;border-style:dashed}
-.rep{margin-top:20px;background:var(--panel);border:1px solid var(--line);padding:14px}
-.rep h2{font-size:18px}
-.rep .row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:5px 0;border-bottom:1px solid var(--line)}
-.rep .row:last-child{border-bottom:0}
-.rep .bar{height:12px;display:flex;border-radius:6px;overflow:hidden;margin:4px 0 10px;background:var(--line)}
-.rep .bar i{display:block;height:100%}
-.pt{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:8px}
+.rev input{max-width:150px;text-align:right;font-weight:700;font-size:18px}
+.dep{display:grid;gap:10px;margin-top:4px}
+.ligne{display:grid;grid-template-columns:4px minmax(0,1fr) 100px 44px;gap:2px 8px;align-items:center;background:var(--soft);border-radius:14px;padding:8px 6px 8px 0;overflow:hidden}
+.ligne .tag{grid-row:1/3;align-self:stretch;background:var(--c);border-radius:0 3px 3px 0}
+.ligne input{background:transparent;min-height:40px;padding:6px 8px}
+.ligne input:focus{background:var(--panel)}
+.ligne .nom{font-weight:600}
+.ligne .mt{text-align:right;font-weight:700}
+.ligne button{padding:0;width:44px;min-height:40px;background:transparent;color:var(--mut);display:grid;place-items:center}
+.ligne button svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ligne button.ok{color:#fff;background:var(--acc);font-size:12px;border-radius:10px}
+.ligne .fin{grid-column:2/-1;display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mut);padding-left:8px}
+.ligne .fin input{max-width:160px;min-height:34px;padding:2px 8px;font-size:14px;background:var(--panel)}
+.ligne.termine{opacity:.5}
+.add{margin-top:12px;width:100%;background:transparent;border:1.5px dashed var(--line);color:var(--mut)}
+.bar{height:14px;display:flex;gap:2px;border-radius:7px;overflow:hidden;margin:2px 0 12px}
+.bar i{display:block;height:100%;transition:width .4s}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:9px 0;border-bottom:1px solid var(--line);align-items:center}
+.row:last-child{border-bottom:0}
+.pt{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:10px}
+.fut .row>b{font-size:18px}
 </style>
 <section id="v-budget" hidden>
-  <div class="bilan">
-    <div class="gros"><small>Reste à vivre ce mois, après épargne</small><b id="b-rav">—</b><small id="b-rav-d"></small></div>
-    <div><small>Dépenses fixes</small><b id="b-dep">—</b><small id="b-dep-p"></small></div>
-    <div><small>Épargne prévue</small><b id="b-ep">—</b><small id="b-ep-d"></small></div>
+  <div class="bhero">
+    <small>Reste à vivre ce mois, après épargne</small>
+    <div class="big num" id="b-rav">—</div>
+    <div class="sub" id="b-rav-d"></div>
+    <div class="split">
+      <div><em>Dépenses fixes</em><b class="num" id="b-dep">—</b><em id="b-dep-p"></em></div>
+      <div><em>Épargne prévue</em><b class="num" id="b-ep">—</b><em id="b-ep-d"></em></div>
+    </div>
   </div>
 
-  <div class="rev">
+  <div class="card rev">
     <label for="b-revenu">Revenu net mensuel</label>
-    <input id="b-revenu" type="number" inputmode="decimal">
+    <input id="b-revenu" type="number" inputmode="decimal" class="num">
   </div>
 
-  <h2>Dépenses régulières</h2>
-  <div class="dep" id="b-liste"></div>
-  <button class="add" id="b-add" type="button">+ Ajouter une dépense</button>
+  <div class="card">
+    <h2>Dépenses régulières</h2>
+    <div class="dep" id="b-liste"></div>
+    <button class="add" id="b-add" type="button">+ Ajouter une dépense</button>
+  </div>
 
-  <div class="rep">
+  <div class="card">
     <h2>Où part ton salaire</h2>
     <div class="bar" id="b-bar"></div>
     <div id="b-rep"></div>
   </div>
 
-  <div class="rep">
+  <div class="card fut">
     <h2>Les mois suivants</h2>
-    <p class="mut" style="margin:0 0 6px">Reste à vivre après dépenses et épargne prévue, en tenant compte des dépenses qui s'arrêtent.</p>
+    <p class="mut" style="margin:-6px 0 4px">Reste à vivre quand une dépense s'arrête ou que l'épargne change.</p>
     <div id="b-futur"></div>
   </div>
 </section>
 
 <style>
-.bloc{background:var(--panel);border:1px solid var(--line);padding:14px 16px;margin-bottom:16px}
-.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;margin-top:8px}
-.form label{font-size:14px;color:var(--mut);display:grid;gap:4px}
-.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px}
+.form label{font-size:13px;font-weight:500;color:var(--mut);display:grid;gap:5px}
+.btns{display:grid;gap:10px;margin-top:14px}
+.btns button{text-align:left;display:flex;align-items:center;gap:12px}
+.btns svg{width:20px;height:20px;stroke:var(--acc);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 </style>
 <section id="v-reglages" hidden>
-  <div class="bloc">
+  <div class="card">
     <h2>Plan d'épargne</h2>
     <div class="form">
       <label>PEA au départ (déc. 2026)<input id="s-pea0" type="number" inputmode="decimal"></label>
@@ -176,15 +230,15 @@ tr.now td:first-child{box-shadow:inset 4px 0 var(--acc)}
       <label>Objectif Livret A<input id="s-obj" type="number" inputmode="decimal"></label>
       <label>Rendement annuel PEA (%)<input id="s-taux" type="number" inputmode="decimal" step="0.5"></label>
     </div>
-    <p class="mut">Une fois l'objectif du livret atteint, tout part sur le PEA. Le rendement de 7 % est une moyenne historique, pas une garantie.</p>
+    <p class="mut" style="margin:14px 0 0">Une fois l'objectif du livret atteint, tout part sur le PEA. Le rendement de 7 % est une moyenne historique, pas une garantie.</p>
   </div>
-  <div class="bloc">
+  <div class="card">
     <h2>Sauvegarde</h2>
-    <p class="mut" style="margin:0">Les données restent sur ce téléphone. Exporte une sauvegarde de temps en temps, ou copie les données pour me les envoyer quand on fait le point.</p>
+    <p class="mut" style="margin:-4px 0 0">Les données restent sur ce téléphone. Exporte une sauvegarde de temps en temps, ou copie les données pour me les envoyer quand on fait le point.</p>
     <div class="btns">
-      <button id="b-exp" type="button">Exporter (.json)</button>
-      <button id="b-copy" type="button">Copier les données</button>
-      <button id="b-imp" type="button">Importer une sauvegarde</button>
+      <button id="b-copy" type="button"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>Copier les données</button>
+      <button id="b-exp" type="button"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg>Exporter une sauvegarde (.json)</button>
+      <button id="b-imp" type="button"><svg viewBox="0 0 24 24"><path d="M12 21V9M7 14l5-5 5 5M4 3h16"/></svg>Importer une sauvegarde</button>
       <input id="f-imp" type="file" accept="application/json,.json" hidden>
     </div>
   </div>
@@ -193,16 +247,16 @@ tr.now td:first-child{box-shadow:inset 4px 0 var(--acc)}
 </main>
 
 <style>
-nav{position:fixed;left:0;right:0;bottom:0;background:var(--panel);border-top:2px solid var(--ink);display:grid;grid-template-columns:repeat(4,1fr);padding-bottom:env(safe-area-inset-bottom);z-index:5}
-nav button{border:0;border-radius:0;background:none;min-height:58px;padding:6px 2px;display:grid;justify-items:center;gap:2px;font-size:12px;font-weight:600;color:var(--mut)}
+nav{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));max-width:520px;margin:0 auto;background:color-mix(in srgb,var(--panel) 85%,transparent);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);border-radius:22px;box-shadow:0 8px 30px rgb(0 0 0/.14),0 0 0 1px var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding:6px;z-index:5}
+nav button{background:none;min-height:54px;padding:6px 2px;border-radius:16px;display:grid;justify-items:center;gap:2px;font-size:11.5px;font-weight:600;color:var(--mut);transition:background .2s,color .2s}
 nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-nav button[aria-current=page]{color:var(--acc);box-shadow:inset 0 3px var(--acc)}
+nav button[aria-current=page]{color:var(--acc);background:light-dark(#fbe9e4,#33201b)}
 </style>
 <nav aria-label="Onglets">
-  <button type="button" data-v="accueil" aria-current="page"><svg viewBox="0 0 24 24"><path d="M3 20h18M6 16v-4M11 16V8M16 16v-6M21 16V5"/></svg>Accueil</button>
+  <button type="button" data-v="accueil" aria-current="page"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Accueil</button>
   <button type="button" data-v="registre"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Registre</button>
-  <button type="button" data-v="budget"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M16 15h2"/></svg>Budget</button>
-  <button type="button" data-v="reglages"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>Réglages</button>
+  <button type="button" data-v="budget"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M16 15h2"/></svg>Budget</button>
+  <button type="button" data-v="reglages"><svg viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>Réglages</button>
 </nav>
 
 <script>
@@ -229,12 +283,12 @@ const eur=n=>n==null||!isFinite(n)?'—':Math.round(n).toLocaleString('fr-FR')+'
 const num=v=>{if(v===''||v==null)return null;const n=Number(String(v).replace(',','.'));return isFinite(n)?n:null};
 const d=new Date();const cur=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');
 const addM=(k,n)=>{let[y,m]=k.split('-').map(Number);m+=n;while(m>12){m-=12;y++}return y+'-'+String(m).padStart(2,'0')};
-let msgT;const etat=t=>{$('etat').textContent=t;clearTimeout(msgT);msgT=setTimeout(()=>{$('etat').textContent=''},2500)};
+const TRASH='<svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>';
+let msgT;const etat=(t,bad)=>{const e=$('etat');e.textContent=(bad?'':'✓ ')+t;e.style.color=bad?'var(--acc)':'';e.classList.add('on');clearTimeout(msgT);msgT=setTimeout(()=>e.classList.remove('on'),1800)};
 
-function load(){try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s){cfg={...DEF,...(s.cfg||{})};reel=s.reel||{};if(s.budget&&Array.isArray(s.budget.items))budget=s.budget;if(VUES.includes(s.onglet))onglet=s.onglet}}catch(e){etat('Lecture des données impossible')}}
-function save(msg){try{localStorage.setItem(KEY,JSON.stringify({cfg,reel,budget,onglet}));if(msg)etat(msg)}catch(e){etat("Échec de l'enregistrement")}}
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s){cfg={...DEF,...(s.cfg||{})};reel=s.reel||{};if(s.budget&&Array.isArray(s.budget.items))budget=s.budget;if(VUES.includes(s.onglet))onglet=s.onglet}}catch(e){}}
+function save(msg){try{localStorage.setItem(KEY,JSON.stringify({cfg,reel,budget,onglet}));if(msg)etat(msg)}catch(e){etat("Échec de l'enregistrement",true)}}
 
-/* Plan d'épargne */
 function plan(){
   let p=+cfg.pea0,l=+cfg.liv0;const r=(1+cfg.taux/100)**(1/12)-1;
   return months.map(k=>{
@@ -244,20 +298,18 @@ function plan(){
   });
 }
 
-/* Onglets */
-const TITRES={accueil:['Mon épargne','PEA et Livret A · plan 2027–2029 à 7 %/an, hors primes'],registre:['Registre','Valeurs réelles en fin de mois'],budget:['Budget','Revenu, dépenses régulières et reste à vivre'],reglages:['Réglages',"Plan d'épargne et sauvegarde"]};
+const TITRES={accueil:['Mon épargne','PEA et Livret A · hors primes'],registre:['Registre','Valeurs réelles en fin de mois'],budget:['Budget','Revenu, dépenses et reste à vivre'],reglages:['Réglages',"Plan d'épargne et sauvegarde"]};
 function show(v){
   onglet=v;
   for(const s of VUES)$('v-'+s).hidden=s!==v;
   document.querySelectorAll('nav button').forEach(b=>{if(b.dataset.v===v)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
   $('titre').textContent=TITRES[v][0];$('sous').textContent=TITRES[v][1];
-  if(v==='accueil')draw();
+  if(v==='accueil')requestAnimationFrame(draw);
   window.scrollTo(0,0);save();
 }
 document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>show(b.dataset.v)));
 
-/* Registre */
-$('rows').innerHTML=months.map(k=>`<tr${k===cur?' class="now"':''}><td>${lab(k)}</td><td id="vp-${k}"></td><td id="vl-${k}"></td><td id="pp-${k}"></td><td><input id="pea-${k}" type="number" inputmode="decimal" aria-label="PEA réel ${lab(k)}"></td><td id="pl-${k}"></td><td><input id="liv-${k}" type="number" inputmode="decimal" aria-label="Livret réel ${lab(k)}"></td><td id="ec-${k}"></td></tr>`).join('');
+$('rows').innerHTML=months.map(k=>`<tr${k===cur?' class="now"':''}><td>${lab(k)}</td><td id="vp-${k}" class="num"></td><td id="vl-${k}" class="num"></td><td id="pp-${k}" class="num"></td><td><input id="pea-${k}" type="number" inputmode="decimal" aria-label="PEA réel ${lab(k)}" placeholder="—"></td><td id="pl-${k}" class="num"></td><td><input id="liv-${k}" type="number" inputmode="decimal" aria-label="Livret réel ${lab(k)}" placeholder="—"></td><td id="ec-${k}" class="num"></td></tr>`).join('');
 
 function render(){
   const P=plan();
@@ -267,21 +319,25 @@ function render(){
     const r=reel[x.k]||{};
     for(const f of['pea','liv']){const el=$(f+'-'+x.k);if(document.activeElement!==el)el.value=r[f]??''}
     const ec=$('ec-'+x.k);
-    if(r.pea!=null){const e=r.pea-x.p;ec.textContent=(e>=0?'+':'−')+eur(Math.abs(e));ec.className=e>=0?'pos':'neg'}else{ec.textContent='';ec.className=''}
+    if(r.pea!=null){const e=r.pea-x.p;ec.textContent=(e>=0?'+':'−')+eur(Math.abs(e));ec.className='num '+(e>=0?'pos':'neg')}else{ec.textContent='';ec.className='num'}
   });
   let lp=null,ll=null,lk=null;
   for(const k of months){const r=reel[k];if(r&&(r.pea!=null||r.liv!=null)){if(r.pea!=null)lp=r.pea;if(r.liv!=null)ll=r.liv;lk=k}}
   const pea=lp??+cfg.pea0,liv=ll??+cfg.liv0;
   $('c-pea').textContent=eur(pea);$('c-liv').textContent=eur(liv);$('c-tot').textContent=eur(pea+liv);
-  $('c-date').textContent=lk?'à fin '+lab(lk):'valeurs de départ';
-  $('c-liv-o').textContent='objectif '+eur(cfg.obj);
+  $('c-date').textContent=lk?'Relevé de fin '+labL(lk):'Valeurs de départ, décembre 2026';
+  $('c-liv-o').textContent=Math.min(100,Math.round(liv/cfg.obj*100))+' % de '+eur(cfg.obj);
   $('c-liv-b').style.width=Math.min(100,liv/cfg.obj*100)+'%';
   const pk=lk&&P.find(x=>x.k===lk);
-  $('c-pea-e').textContent=pk&&lp!=null?(lp>=pk.p?'en avance de ':'en retard de ')+eur(Math.abs(lp-pk.p)):cfg.taux+' %/an prévus';
+  $('c-pea-e').textContent=pk&&lp!=null?(lp>=pk.p?'+':'−')+eur(Math.abs(lp-pk.p))+' vs plan':cfg.taux+' %/an prévus';
   $('c-fin').textContent=eur(P[P.length-1].p);
+  const kSec=P.find(x=>x.l>=cfg.obj);
+  $('c-sec').textContent=liv>=cfg.obj?'Atteint':(kSec?lab(kSec.k):'—');
+  $('c-sec-d').textContent=liv>=cfg.obj?'ton filet est en place':(kSec?eur(cfg.obj)+' prévus':'pas atteint dans le plan');
   const km=cur<months[0]?months[0]:cur,pm=P.find(x=>x.k===km);
-  if(pm){$('cm-t').textContent=(km===cur?'Ce mois-ci':'En '+labL(km))+' : à mettre de côté';$('cm-p').innerHTML=`<b>${eur(pm.vl)}</b> sur le Livret A · <b>${eur(pm.vp)}</b> sur le PEA`}
-  else{$('cm-t').textContent='Plan terminé';$('cm-p').textContent="Le plan s'arrête en juin 2029 : on en refera un ensemble."}
+  if(pm){$('cm-t').textContent=km===cur?'À mettre de côté ce mois-ci':'À mettre de côté en '+labL(km);
+    $('cm-p').innerHTML=`<div class="pill" style="--c:var(--gold)"><small>Livret A</small><b class="num">${eur(pm.vl)}</b></div><div class="pill" style="--c:var(--acc)"><small>PEA</small><b class="num">${eur(pm.vp)}</b></div>`}
+  else{$('cm-t').textContent='Plan terminé';$('cm-p').innerHTML='<p class="mut" style="grid-column:1/-1;margin:0">Le plan s\'arrête en juin 2029 : on en refera un ensemble.</p>'}
   if(onglet==='accueil')draw();
   renderBudget();
 }
@@ -289,59 +345,62 @@ function render(){
 const svg=$('svg');
 function draw(){
   if(!svg.clientWidth)return;
-  const W=svg.clientWidth,H=240,pl=52,pr=10,pt=10,pb=26,P=plan();
+  const W=svg.clientWidth,H=220,pl=40,pr=8,pt=22,pb=24,P=plan();
   const pts=P.map((x,i)=>({i,p:x.p,r:reel[x.k]?.pea}));
-  const max=Math.max(...pts.map(x=>Math.max(x.p,x.r||0)))*1.08||1;
+  const max=Math.max(...pts.map(x=>Math.max(x.p,x.r||0)))*1.05||1;
   const X=i=>pl+(W-pl-pr)*i/(months.length-1),Y=v=>pt+(H-pt-pb)*(1-v/max);
-  let s='';
-  for(let g=0;g<=4;g++){const v=max*g/4,y=Y(v);s+=`<line x1="${pl}" x2="${W-pr}" y1="${y}" y2="${y}" stroke="currentColor" opacity=".12"/><text x="${pl-6}" y="${y+4}" text-anchor="end" font-size="12" fill="currentColor" opacity=".6">${Math.round(v/1000)} k€</text>`}
-  [0,12,24].forEach(i=>{s+=`<text x="${X(i)}" y="${H-6}" font-size="12" fill="currentColor" opacity=".6" text-anchor="${i?'middle':'start'}">${lab(months[i])}</text>`});
-  s+=`<polyline fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="6 5" opacity=".55" points="${pts.map(x=>X(x.i)+','+Y(x.p)).join(' ')}"/>`;
+  let s='<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8371e" stop-opacity=".22"/><stop offset="1" stop-color="#c8371e" stop-opacity="0"/></linearGradient></defs>';
+  for(let g=0;g<=3;g++){const v=max*g/3,y=Y(v);s+=`<line x1="${pl}" x2="${W-pr}" y1="${y}" y2="${y}" stroke="currentColor" opacity=".08"/><text x="${pl-8}" y="${y+4}" text-anchor="end" font-size="11" fill="currentColor" opacity=".55">${Math.round(v/1000)}k</text>`}
+  [0,12,24].forEach(i=>{s+=`<text x="${X(i)}" y="${H-5}" font-size="11" fill="currentColor" opacity=".55" text-anchor="${i?'middle':'start'}">${lab(months[i])}</text>`});
+  const line=pts.map(x=>X(x.i).toFixed(1)+','+Y(x.p).toFixed(1)).join(' ');
+  s+=`<polygon fill="url(#g)" points="${X(0)},${Y(0)} ${line} ${X(pts.length-1)},${Y(0)}"/>`;
+  s+=`<polyline fill="none" stroke="#c8371e" stroke-width="2" stroke-dasharray="5 5" opacity=".5" points="${line}"/>`;
   const rr=pts.filter(x=>x.r!=null);
-  if(rr.length>1)s+=`<polyline fill="none" stroke="#c8371e" stroke-width="3" points="${rr.map(x=>X(x.i)+','+Y(x.r)).join(' ')}"/>`;
-  rr.forEach(x=>{s+=`<circle cx="${X(x.i)}" cy="${Y(x.r)}" r="4" fill="#c8371e"/>`});
+  if(rr.length>1)s+=`<polyline fill="none" stroke="#c8371e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" points="${rr.map(x=>X(x.i)+','+Y(x.r)).join(' ')}"/>`;
+  rr.forEach(x=>{s+=`<circle cx="${X(x.i)}" cy="${Y(x.r)}" r="4.5" fill="#c8371e" stroke="var(--panel)" stroke-width="2"/>`});
+  const last=pts[pts.length-1];s+=`<text x="${W-pr}" y="${Y(last.p)-9}" text-anchor="end" font-size="12" font-weight="700" fill="#c8371e">${eur(last.p)}</text>`;
   svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=s;
 }
 const ro=new ResizeObserver(draw);ro.observe(svg);
 
-/* Budget */
 const actif=(it,k)=>!it.fin||it.fin>=k;
-const COUL=['#c8371e','#1d5fa8','#d9962b','#8a6d3b','#7a4fa3','#3b8d99','#b5577d','#6b6b2a'];
+const COUL=['#c8371e','#2f6fbe','#e2a530','#8a6d3b','#7a4fa3','#3b8d99','#b5577d','#6b6b2a'];
 function epargneMois(k){const P=plan();const pm=P.find(x=>x.k===k)||(k<months[0]?P[0]:null);return pm?pm.vp+pm.vl:+cfg.v2}
 
 function listeBudget(){
-  $('b-liste').innerHTML=budget.items.map(it=>{const i=esc(it.id);return `<div class="ligne" id="l-${i}">
-    <input id="bn-${i}" value="${esc(it.nom||'')}" aria-label="Nom de la dépense" placeholder="Nom">
-    <input id="bm-${i}" value="${it.montant??''}" type="number" inputmode="decimal" aria-label="Montant mensuel" placeholder="€/mois">
-    <button type="button" data-del="${i}" aria-label="Supprimer cette dépense">Suppr.</button>
-    <label class="fin">Jusqu'à<input id="bf-${i}" type="month" value="${esc(it.fin||'')}" aria-label="Dernier mois de la dépense"><span>${it.fin?'':'(sans fin)'}</span></label>
+  $('b-liste').innerHTML=budget.items.map((it,n)=>{const i=esc(it.id);return `<div class="ligne" id="l-${i}" style="--c:${COUL[n%COUL.length]}">
+    <span class="tag"></span>
+    <input id="bn-${i}" class="nom" value="${esc(it.nom||'')}" aria-label="Nom de la dépense" placeholder="Nom de la dépense">
+    <input id="bm-${i}" class="mt num" value="${it.montant??''}" type="number" inputmode="decimal" aria-label="Montant mensuel" placeholder="€/mois">
+    <button type="button" data-del="${i}" aria-label="Supprimer cette dépense">${TRASH}</button>
+    <label class="fin">Jusqu'à<input id="bf-${i}" type="month" value="${esc(it.fin||'')}" aria-label="Dernier mois de la dépense"><span>${it.fin?'':'sans fin'}</span></label>
   </div>`}).join('');
 }
 
 function renderBudget(){
   const rev=+budget.revenu||0;
-  const items=budget.items.filter(it=>actif(it,cur));
-  const dep=items.reduce((s,it)=>s+(+it.montant||0),0);
+  const actifs=budget.items.map((it,n)=>({it,c:COUL[n%COUL.length]})).filter(x=>actif(x.it,cur));
+  const dep=actifs.reduce((s,x)=>s+(+x.it.montant||0),0);
   const ep=epargneMois(cur),rav=rev-dep-ep;
   if(document.activeElement!==$('b-revenu'))$('b-revenu').value=budget.revenu??'';
   $('b-dep').textContent=eur(dep);
   $('b-dep-p').textContent=rev?Math.round(dep/rev*100)+' % du revenu':'';
   $('b-ep').textContent=eur(ep);
-  $('b-ep-d').textContent='selon le plan, '+MO[d.getMonth()];
-  $('b-rav').textContent=eur(rav);$('b-rav').className=rav<0?'neg':'';
-  $('b-rav-d').textContent=rav<0?"Le plan dépasse ton budget : baisse l'épargne ou une dépense.":'pour les courses perso, sorties, imprévus…';
+  $('b-ep-d').textContent=rev?Math.round(ep/rev*100)+' % du revenu':'';
+  $('b-rav').textContent=eur(rav);$('b-rav').classList.toggle('neg',rav<0);
+  $('b-rav-d').textContent=rav<0?"Le plan dépasse ton budget : baisse l'épargne ou une dépense.":'Soit environ '+eur(rav/4.33)+' par semaine.';
   budget.items.forEach(it=>{const l=$('l-'+it.id);if(l)l.classList.toggle('termine',!actif(it,cur))});
-  const parts=items.map((it,i)=>({n:it.nom||'Sans nom',v:+it.montant||0,c:COUL[i%COUL.length]}));
-  parts.push({n:'Épargne',v:ep,c:'var(--good)'});
-  if(rav>0)parts.push({n:'Reste à vivre',v:rav,c:'var(--mut)'});
+  const parts=actifs.map(x=>({n:x.it.nom||'Sans nom',v:+x.it.montant||0,c:x.c}));
+  parts.push({n:'Épargne',v:ep,c:'#1f9a55'});
+  if(rav>0)parts.push({n:'Reste à vivre',v:rav,c:'light-dark(#cfc8bd,#4a443c)'});
   const tot=Math.max(rev,parts.reduce((s,p)=>s+p.v,0))||1;
-  $('b-bar').innerHTML=parts.map(p=>`<i style="width:${p.v/tot*100}%;background:${p.c}"></i>`).join('');
-  $('b-rep').innerHTML=parts.map(p=>`<div class="row"><span><span class="pt" style="background:${p.c}"></span>${esc(p.n)}</span><b>${eur(p.v)}<span class="mut"> · ${rev?Math.round(p.v/rev*100):0} %</span></b></div>`).join('');
+  $('b-bar').innerHTML=parts.filter(p=>p.v>0).map(p=>`<i style="width:${p.v/tot*100}%;background:${p.c}"></i>`).join('');
+  $('b-rep').innerHTML=parts.map(p=>`<div class="row"><span><span class="pt" style="background:${p.c}"></span>${esc(p.n)}</span><b class="num">${eur(p.v)}<span class="mut" style="font-weight:500"> · ${rev?Math.round(p.v/rev*100):0} %</span></b></div>`).join('');
   const lignes=[];let prev=null;
   for(let i=0;i<24;i++){
     const k=addM(cur,i),dk=budget.items.filter(it=>actif(it,k)).reduce((s,it)=>s+(+it.montant||0),0),ek=epargneMois(k),r=rev-dk-ek;
     const sig=dk+'|'+ek;
-    if(sig!==prev){lignes.push(`<div class="row"><span>Dès ${lab(k)}<br><span class="mut">dépenses ${eur(dk)} · épargne ${eur(ek)}</span></span><b class="${r<0?'neg':''}">${eur(r)}</b></div>`);prev=sig}
+    if(sig!==prev){lignes.push(`<div class="row"><span><b style="font-size:15px">Dès ${labL(k)}</b><br><span class="mut">dépenses ${eur(dk)} · épargne ${eur(ek)}</span></span><b class="num ${r<0?'neg':''}">${eur(r)}</b></div>`);prev=sig}
   }
   $('b-futur').innerHTML=lignes.join('');
 }
@@ -354,11 +413,10 @@ $('b-add').addEventListener('click',()=>{
 $('b-liste').addEventListener('click',e=>{
   const btn=e.target.closest('[data-del]');if(!btn)return;
   const id=btn.dataset.del,it=budget.items.find(x=>x.id===id);
-  if(btn.dataset.ok!=='1'){btn.dataset.ok='1';btn.textContent='Sûr ?';setTimeout(()=>{if(btn.isConnected){btn.dataset.ok='';btn.textContent='Suppr.'}},3000);return}
-  budget.items=budget.items.filter(x=>x.id!==id);save('« '+(it?.nom||'Dépense')+' » supprimée');listeBudget();renderBudget();
+  if(!btn.classList.contains('ok')){btn.classList.add('ok');btn.textContent='Sûr ?';setTimeout(()=>{if(btn.isConnected){btn.classList.remove('ok');btn.innerHTML=TRASH}},3000);return}
+  budget.items=budget.items.filter(x=>x.id!==id);save((it?.nom||'Dépense')+' supprimée');listeBudget();renderBudget();
 });
 
-/* Saisies */
 const S={'s-pea0':'pea0','s-liv0':'liv0','s-v1':'v1','s-l1':'l1','s-v2':'v2','s-l2':'l2','s-obj':'obj','s-taux':'taux'};
 function fillCfg(){for(const[id,k]of Object.entries(S)){const el=$(id);if(document.activeElement!==el)el.value=cfg[k]??''}}
 
@@ -369,7 +427,7 @@ document.addEventListener('input',e=>{
   if(m){const it=budget.items.find(x=>x.id===m[2]);if(!it)return;
     if(m[1]==='n')it.nom=el.value.slice(0,60);
     else if(m[1]==='m')it.montant=num(el.value);
-    else{it.fin=el.value||'';const sp=el.nextElementSibling;if(sp)sp.textContent=it.fin?'':'(sans fin)'}
+    else{it.fin=el.value||'';const sp=el.nextElementSibling;if(sp)sp.textContent=it.fin?'':'sans fin'}
     save();renderBudget()}
 });
 document.addEventListener('change',e=>{
@@ -379,21 +437,20 @@ document.addEventListener('change',e=>{
   const m=el.id.match(/^(pea|liv)-(\d{4}-\d{2})$/);if(!m)return;
   const k=m[2],r={...(reel[k]||{})};r[m[1]]=num(el.value);
   if(r.pea==null&&r.liv==null)delete reel[k];else reel[k]=r;
-  save('Enregistré · '+lab(k));render();
+  save('Enregistré, '+lab(k));render();
 });
 
-/* Sauvegarde */
 const dump=()=>JSON.stringify({app:'suivi-epargne',version:2,date:new Date().toLocaleDateString('fr-FR'),cfg,reel,budget},null,2);
 $('b-exp').addEventListener('click',()=>{
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([dump()],{type:'application/json'}));
   a.download='suivi-epargne-'+cur+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);etat('Sauvegarde exportée');
 });
-$('b-copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(dump());etat('Données copiées')}catch(e){etat('Copie impossible ici')}});
+$('b-copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(dump());etat('Données copiées')}catch(e){etat('Copie impossible ici',true)}});
 $('b-imp').addEventListener('click',()=>$('f-imp').click());
 $('f-imp').addEventListener('change',async e=>{
   const f=e.target.files[0];if(!f)return;
   try{const s=JSON.parse(await f.text());if(s.app!=='suivi-epargne')throw 0;cfg={...DEF,...(s.cfg||{})};reel=s.reel||{};if(s.budget&&Array.isArray(s.budget.items))budget=s.budget;save('Sauvegarde importée');fillCfg();listeBudget();render()}
-  catch(err){etat('Fichier non reconnu')}
+  catch(err){etat('Fichier non reconnu',true)}
   e.target.value='';
 });
 
