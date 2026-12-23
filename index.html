@@ -219,6 +219,77 @@ tr.now td:first-child{color:var(--acc)}
 </section>
 
 <style>
+.prog{height:10px;background:var(--soft);border-radius:5px;overflow:hidden;margin:8px 0 2px}
+.prog i{display:block;height:100%;background:var(--good);border-radius:5px;width:0;transition:width .4s}
+.etape{margin-top:18px}
+.etape h3{font-size:14px;font-weight:700;color:var(--mut);margin:0 0 4px;display:flex;justify-content:space-between}
+.chk{display:grid;grid-template-columns:28px minmax(0,1fr);gap:4px 10px;align-items:start;padding:10px 0;border-bottom:1px solid var(--line)}
+.chk:last-child{border-bottom:0}
+.chk input[type=checkbox]{width:24px;height:24px;min-height:0;margin:1px 0 0;accent-color:var(--good)}
+.chk label{font-weight:600;line-height:1.35}
+.chk .info{grid-column:2;font-size:13px;color:var(--mut);line-height:1.45}
+.chk .note{grid-column:2;min-height:38px;padding:6px 10px;font-size:14px}
+.chk.fait label{color:var(--mut);text-decoration:line-through;text-decoration-color:var(--good)}
+.mform{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mform label{font-size:13px;font-weight:500;color:var(--mut);display:grid;gap:5px}
+.mform .w{grid-column:1/-1}
+.mform select{font:inherit;font-size:16px;color:var(--ink);background:var(--soft);border:1.5px solid transparent;border-radius:10px;min-height:44px;padding:8px 10px;width:100%}
+.mform button{grid-column:1/-1;background:var(--good);color:#fff}
+.mis{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.mis:last-child{border-bottom:0}
+.mis>b{font-size:17px;text-align:right}
+.mis .d{font-size:13px;color:var(--mut)}
+.mis .acts{grid-column:1/-1;display:flex;gap:8px;margin-top:6px}
+.mis .acts button{min-height:36px;padding:4px 12px;font-size:13px}
+.mis .acts .paye{background:light-dark(#e4f3ea,#1d3326);color:var(--good)}
+.mis .acts .attente{background:light-dark(#fdf3dc,#3a2f17);color:light-dark(#8a5d00,#e2b65a)}
+.mis .acts .ok{background:var(--acc);color:#fff}
+.chip{display:inline-block;font-size:12px;font-weight:600;border-radius:99px;padding:1px 9px;margin-right:6px;color:#fff;background:var(--c)}
+.ahero{margin-top:12px;border-radius:22px;padding:22px 20px 20px;color:#fff;background:radial-gradient(120% 140% at 100% 0%,#3fae6f 0%,#1f7a45 50%,#11502c 100%);box-shadow:0 12px 30px rgb(31 122 69/.25)}
+.ahero small{display:block;font-size:14px;opacity:.85}
+.ahero .barre{height:6px;background:rgb(255 255 255/.25);border-radius:3px;margin-top:10px;overflow:hidden}
+.ahero .barre i{display:block;height:100%;background:#fff;border-radius:3px;width:0;transition:width .5s}
+.vide{color:var(--mut);font-size:14px;margin:4px 0}
+</style>
+<section id="v-activite" hidden>
+  <div class="ahero">
+    <small id="a-mois-t">Net gagné ce mois-ci</small>
+    <div class="big num" id="a-net">—</div>
+    <div class="sub" id="a-obj"></div>
+    <div class="barre"><i id="a-obj-b"></i></div>
+    <div class="split">
+      <div><em>Facturé</em><b class="num" id="a-ca">—</b><em id="a-cot"></em></div>
+      <div><em>Taux horaire net</em><b class="num" id="a-h">—</b><em id="a-heures"></em></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Ajouter une mission</h2>
+    <form class="mform" id="m-form">
+      <label>Date<input id="m-date" type="date"></label>
+      <label>Type<select id="m-type"></select></label>
+      <label class="w">Description<input id="m-desc" placeholder="ex. Cours à Lucas, prises chez M. Durand"></label>
+      <label>Montant facturé (€)<input id="m-mt" type="number" inputmode="decimal" step="0.01"></label>
+      <label>Heures passées<input id="m-hr" type="number" inputmode="decimal" step="0.25"></label>
+      <button type="submit">Ajouter la mission</button>
+    </form>
+  </div>
+
+  <div class="card">
+    <h2>Mes missions</h2>
+    <div class="duo" style="margin:-4px 0 6px"><div><small>Net cette année</small><b class="num" id="a-an">—</b></div><div><small>En attente de paiement</small><b class="num" id="a-att">—</b></div></div>
+    <div id="a-liste"></div>
+  </div>
+
+  <div class="card">
+    <h2>Lancer mon entreprise</h2>
+    <p class="mut" style="margin:-6px 0 0"><b id="c-nb">0</b> étapes faites. Coche au fur et à mesure et note ce qui est utile : dates, numéros, prix.</p>
+    <div class="prog"><i id="c-prog"></i></div>
+    <div id="c-liste"></div>
+  </div>
+</section>
+
+<style>
 .form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px}
 .form label{font-size:13px;font-weight:500;color:var(--mut);display:grid;gap:5px}
 .btns{display:grid;gap:10px;margin-top:14px}
@@ -241,6 +312,15 @@ tr.now td:first-child{color:var(--acc)}
     <p class="mut" style="margin:14px 0 0">Une fois l'objectif du livret atteint, tout part sur le PEA. Le rendement de 7 % est une moyenne historique, pas une garantie.</p>
   </div>
   <div class="card">
+    <h2>Activité en plus</h2>
+    <div class="form">
+      <label>Objectif net par mois (€)<input id="a-objectif" type="number" inputmode="decimal"></label>
+      <label>Cotisations dépannage, soudure (%)<input id="a-bic" type="number" inputmode="decimal" step="0.1"></label>
+      <label>Cotisations cours particuliers (%)<input id="a-bnc" type="number" inputmode="decimal" step="0.1"></label>
+    </div>
+    <p class="mut" style="margin:14px 0 0">Taux 2026 sans ACRE : 21,2 % pour les prestations artisanales (BIC), 25,6 % pour les cours (BNC). Avec l'ACRE, mets 15,9 % et 19,2 % la première année.</p>
+  </div>
+  <div class="card">
     <h2>Sauvegarde</h2>
     <p class="mut" style="margin:-4px 0 0">Les données restent sur ce téléphone. Exporte une sauvegarde de temps en temps, ou copie les données pour me les envoyer quand on fait le point.</p>
     <div class="btns">
@@ -255,8 +335,8 @@ tr.now td:first-child{color:var(--acc)}
 </main>
 
 <style>
-nav{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));max-width:520px;margin:0 auto;background:color-mix(in srgb,var(--panel) 85%,transparent);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);border-radius:22px;box-shadow:0 8px 30px rgb(0 0 0/.14),0 0 0 1px var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding:6px;z-index:5}
-nav button{background:none;min-height:54px;padding:6px 2px;border-radius:16px;display:grid;justify-items:center;gap:2px;font-size:11.5px;font-weight:600;color:var(--mut);transition:background .2s,color .2s}
+nav{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));max-width:520px;margin:0 auto;background:color-mix(in srgb,var(--panel) 85%,transparent);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);border-radius:22px;box-shadow:0 8px 30px rgb(0 0 0/.14),0 0 0 1px var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding:6px;z-index:5}
+nav button{background:none;min-height:54px;padding:6px 2px;border-radius:16px;display:grid;justify-items:center;gap:2px;font-size:11px;font-weight:600;color:var(--mut);transition:background .2s,color .2s}
 nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 nav button[aria-current=page]{color:var(--acc);background:light-dark(#fbe9e4,#33201b)}
 </style>
@@ -264,6 +344,7 @@ nav button[aria-current=page]{color:var(--acc);background:light-dark(#fbe9e4,#33
   <button type="button" data-v="accueil" aria-current="page"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Accueil</button>
   <button type="button" data-v="registre"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Registre</button>
   <button type="button" data-v="budget"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M16 15h2"/></svg>Budget</button>
+  <button type="button" data-v="activite"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.5-.5-.5-2.5z"/></svg>Activité</button>
   <button type="button" data-v="reglages"><svg viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>Réglages</button>
 </nav>
 
@@ -297,7 +378,7 @@ const DEF_BUDGET={v:3,revenu:2066,items:[
   {id:'b15',type:'loisirs',nom:'Fitness Park',montant:35,fin:'2027-03'}
 ]};
 let cfg={...DEF},reel={},budget=JSON.parse(JSON.stringify(DEF_BUDGET)),onglet='accueil';
-const VUES=['accueil','registre','budget','reglages'];
+const VUES=['accueil','registre','budget','activite','reglages'];
 const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const MO=['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
@@ -315,8 +396,8 @@ const addM=(k,n)=>{let[y,m]=k.split('-').map(Number);m+=n;while(m>12){m-=12;y++}
 const TRASH='<svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>';
 let msgT;const etat=(t,bad)=>{const e=$('etat');e.textContent=(bad?'':'✓ ')+t;e.style.color=bad?'var(--acc)':'';e.classList.add('on');clearTimeout(msgT);msgT=setTimeout(()=>e.classList.remove('on'),1800)};
 
-function load(){try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s){cfg={...DEF,...(s.cfg||{})};reel=s.reel||{};budget=fixB(s.budget);if(VUES.includes(s.onglet))onglet=s.onglet}}catch(e){}}
-function save(msg){try{localStorage.setItem(KEY,JSON.stringify({cfg,reel,budget,onglet}));if(msg)etat(msg)}catch(e){etat("Échec de l'enregistrement",true)}}
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s){cfg={...DEF,...(s.cfg||{})};reel=s.reel||{};budget=fixB(s.budget);act=fixA(s.act);if(VUES.includes(s.onglet))onglet=s.onglet}}catch(e){}}
+function save(msg){try{localStorage.setItem(KEY,JSON.stringify({cfg,reel,budget,act,onglet}));if(msg)etat(msg)}catch(e){etat("Échec de l'enregistrement",true)}}
 
 function plan(){
   let p=+cfg.pea0,l=+cfg.liv0;const r=(1+cfg.taux/100)**(1/12)-1;
@@ -327,7 +408,7 @@ function plan(){
   });
 }
 
-const TITRES={accueil:['Mon épargne','PEA et Livret A · hors primes'],registre:['Registre','Valeurs réelles en fin de mois'],budget:['Budget','Revenu, dépenses et reste à vivre'],reglages:['Réglages',"Plan d'épargne et sauvegarde"]};
+const TITRES={accueil:['Mon épargne','PEA et Livret A · hors primes'],registre:['Registre','Valeurs réelles en fin de mois'],budget:['Budget','Revenu, dépenses et reste à vivre'],activite:['Activité','Missions en plus et micro-entreprise'],reglages:['Réglages',"Plan d'épargne et sauvegarde"]};
 function show(v){
   onglet=v;
   for(const s of VUES)$('v-'+s).hidden=s!==v;
@@ -479,7 +560,7 @@ document.addEventListener('change',e=>{
   save('Enregistré, '+lab(k));render();
 });
 
-const dump=()=>JSON.stringify({app:'suivi-epargne',version:2,date:new Date().toLocaleDateString('fr-FR'),cfg,reel,budget},null,2);
+const dump=()=>JSON.stringify({app:'suivi-epargne',version:2,date:new Date().toLocaleDateString('fr-FR'),cfg,reel,budget,act},null,2);
 $('b-exp').addEventListener('click',()=>{
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([dump()],{type:'application/json'}));
   a.download='suivi-epargne-'+cur+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);etat('Sauvegarde exportée');
@@ -488,12 +569,117 @@ $('b-copy').addEventListener('click',async()=>{try{await navigator.clipboard.wri
 $('b-imp').addEventListener('click',()=>$('f-imp').click());
 $('f-imp').addEventListener('change',async e=>{
   const f=e.target.files[0];if(!f)return;
-  try{const s=JSON.parse(await f.text());if(s.app!=='suivi-epargne')throw 0;cfg={...DEF,...(s.cfg||{})};reel=s.reel||{};budget=fixB(s.budget);save('Sauvegarde importée');fillCfg();listeBudget();render()}
+  try{const s=JSON.parse(await f.text());if(s.app!=='suivi-epargne')throw 0;cfg={...DEF,...(s.cfg||{})};reel=s.reel||{};budget=fixB(s.budget);act=fixA(s.act);save('Sauvegarde importée');fillCfg();fillAct();listeBudget();listeEtapes();renderEtapes();renderAct();render()}
   catch(err){etat('Fichier non reconnu',true)}
   e.target.value='';
 });
 
-load();fillCfg();listeBudget();render();show(onglet);
+/* Activité : missions et lancement de l'entreprise */
+const MTYPES=[
+  {k:'depannage',n:'Dépannage / bricolage',r:'bic',c:'#2f6fbe'},
+  {k:'soudure',n:'Soudure',r:'bic',c:'#8a6d3b'},
+  {k:'cours',n:'Cours particuliers',r:'bnc',c:'#7a4fa3'},
+  {k:'autre',n:'Autre',r:'bic',c:'#6e675e'}];
+const MT=k=>MTYPES.find(t=>t.k===k)||MTYPES[MTYPES.length-1];
+const DEF_ACT={missions:[],checks:{},bic:21.2,bnc:25.6,objectif:450};
+let act=JSON.parse(JSON.stringify(DEF_ACT));
+const fixA=a=>{const n=JSON.parse(JSON.stringify(DEF_ACT));if(!a||typeof a!=='object')return n;return{...n,...a,missions:Array.isArray(a.missions)?a.missions:[],checks:a.checks&&typeof a.checks==='object'?a.checks:{}}};
+const ETAPES=[
+ {t:'Avant de créer',l:[
+  {id:'contrat',n:"Relire mon contrat d'apprentissage",i:"Chercher une clause d'exclusivité ou de non-concurrence. Sans clause, le cumul est permis. Ne pas faire concurrence à GE."},
+  {id:'activites',n:'Choisir mes activités',i:"Principale : petits travaux d'électricité et dépannage (artisanal, BIC, 21,2 %). Secondaire : cours particuliers (BNC, 25,6 %). Une seule micro-entreprise peut avoir les deux."},
+  {id:'qualif',n:"Vérifier ma qualification pour l'électricité",i:"L'électricité est une activité réglementée : ton BTS Électrotechnique fait office de justificatif. Garde une copie du diplôme."},
+  {id:'nom',n:'Choisir un nom commercial (facultatif)',i:'Sinon, l\'entreprise porte ton nom suivi de « EI ».'}]},
+ {t:'Créer la micro-entreprise',l:[
+  {id:'inpi',n:'Faire la déclaration en ligne',i:'Sur formalites.entreprises.gouv.fr (guichet unique de l\'INPI). Gratuit, environ 1 h. Méfie-toi des sites payants qui imitent le service.'},
+  {id:'acre',n:"Demander l'ACRE",i:"Case à cocher pendant la déclaration. Pour une création depuis juillet 2026, tes cotisations baissent d'un quart pendant environ un an : 15,9 % au lieu de 21,2 % en BIC."},
+  {id:'vl',n:'Décider pour le versement libératoire',i:"Option pour payer l'impôt avec les cotisations (+1,7 % en BIC, +2,2 % en BNC). Intéressant si tu paies peu d'impôt. On peut en parler avant de cocher."},
+  {id:'siret',n:'Recevoir mon numéro SIRET',i:"Arrive par courrier ou e-mail sous 1 à 4 semaines. Note-le ici."}]},
+ {t:'Juste après la création',l:[
+  {id:'urssaf',n:'Activer mon compte URSSAF',i:'Sur autoentrepreneur.urssaf.fr. Choisis une déclaration mensuelle ou trimestrielle, et déclare même quand le chiffre d\'affaires est à 0.'},
+  {id:'banque',n:'Ouvrir un compte bancaire dédié',i:'Fortement conseillé dès le début, obligatoire si tu dépasses 10 000 € de chiffre d\'affaires deux années de suite. Un compte pro en ligne gratuit suffit.'},
+  {id:'rcpro',n:'Souscrire une RC pro',i:'Indispensable pour intervenir chez des clients. Compare 2 ou 3 devis et note l\'assureur et le prix.'},
+  {id:'decennale',n:'Décider pour la garantie décennale',i:"Obligatoire pour des travaux d'installation (tableau, création de circuits). Pas nécessaire pour du petit dépannage ou des cours. Si tu ne la prends pas, refuse les gros chantiers."},
+  {id:'factu',n:'Choisir un outil de facturation',i:'Il doit pouvoir recevoir les factures électroniques (obligatoire depuis septembre 2026) et les émettre (obligatoire dès septembre 2027). Beaucoup de comptes pro l\'incluent.'},
+  {id:'mentions',n:'Préparer mon modèle de facture',i:'Mentions clés : nom + « EI », SIRET, adresse, date, numéro de facture, détail de la prestation, et « TVA non applicable, art. 293 B du CGI ».'},
+  {id:'recettes',n:'Tenir mon livre des recettes',i:'Obligatoire : chaque paiement reçu, avec la date, le client et le mode de paiement. L\'onglet « Mes missions » t\'y aide.'},
+  {id:'cfe',n:'Faire la déclaration de CFE',i:'Formulaire 1447-C-SD sur impots.gouv (espace pro), avant le 31 décembre de l\'année de création. Exonération la première année.'}]},
+ {t:'Trouver des clients',l:[
+  {id:'superprof',n:'Créer mon profil de cours',i:'Superprof ou équivalent. Mets en avant le BTS, l\'expérience chez GE et une photo propre.'},
+  {id:'appli',n:"M'inscrire sur une appli de services",i:'Yoojo, StarOfService… Commence par des catégories simples : luminaires, prises, montage de meubles.'},
+  {id:'reseau',n:'Prévenir mon entourage',i:'Famille, voisins, collègues, groupes Facebook de ta commune. Les premiers clients viennent presque toujours de là.'},
+  {id:'sap',n:'Me renseigner sur les services à la personne',i:'Une déclaration SAP permet à tes clients particuliers d\'avoir 50 % de crédit d\'impôt (cours à domicile, petit bricolage). Gros argument commercial, mais des conditions s\'appliquent : on vérifiera ensemble.'}]}
+];
+const allE=ETAPES.flatMap(g=>g.l);
+
+$('m-type').innerHTML=MTYPES.map(t=>`<option value="${t.k}">${t.n}</option>`).join('');
+const today=()=>{const x=new Date();return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
+$('m-date').value=today();
+const taux=m=>(MT(m.type).r==='bnc'?+act.bnc:+act.bic)/100;
+const netM=m=>(+m.mt||0)*(1-taux(m));
+
+function listeEtapes(){
+  $('c-liste').innerHTML=ETAPES.map(g=>`<div class="etape"><h3><span>${g.t}</span><span id="cg-${esc(g.l[0].id)}"></span></h3>`+g.l.map(e=>{const c=act.checks[e.id]||{};return `<div class="chk${c.ok?' fait':''}" id="ck-${e.id}">
+   <input type="checkbox" id="cc-${e.id}"${c.ok?' checked':''}>
+   <label for="cc-${e.id}">${e.n}</label>
+   <div class="info">${e.i}</div>
+   <input class="note" id="cn-${e.id}" value="${esc(c.note||'')}" placeholder="Note (facultatif)" aria-label="Note pour : ${esc(e.n)}">
+  </div>`}).join('')+'</div>').join('');
+}
+function renderEtapes(){
+  const n=allE.filter(e=>act.checks[e.id]?.ok).length;
+  $('c-nb').textContent=n+' / '+allE.length;$('c-prog').style.width=(n/allE.length*100)+'%';
+  ETAPES.forEach(g=>{const f=g.l.filter(e=>act.checks[e.id]?.ok).length,el=$('cg-'+g.l[0].id);if(el)el.textContent=f+'/'+g.l.length});
+}
+
+function renderAct(){
+  const mo=cur,yr=cur.slice(0,4);
+  const ms=act.missions.filter(m=>(m.date||'').slice(0,7)===mo);
+  const ca=ms.reduce((s,m)=>s+(+m.mt||0),0),net=ms.reduce((s,m)=>s+netM(m),0),h=ms.reduce((s,m)=>s+(+m.hr||0),0);
+  $('a-mois-t').textContent='Net gagné en '+labL(cur);
+  $('a-net').textContent=eurc(net);
+  const obj=+act.objectif||0;
+  $('a-obj').textContent=obj?(net>=obj?'Objectif de '+eur(obj)+' atteint !':'Encore '+eurc(obj-net)+' pour atteindre '+eur(obj)):'';
+  $('a-obj-b').style.width=obj?Math.min(100,net/obj*100)+'%':'0';
+  $('a-ca').textContent=eurc(ca);$('a-cot').textContent='dont '+eurc(ca-net)+' de cotisations';
+  $('a-h').textContent=h?eurc(net/h)+'/h':'—';$('a-heures').textContent=h?(Math.round(h*100)/100).toLocaleString('fr-FR')+' h ce mois':'aucune heure notée';
+  $('a-an').textContent=eurc(act.missions.filter(m=>(m.date||'').slice(0,4)===yr).reduce((s,m)=>s+netM(m),0));
+  $('a-att').textContent=eurc(act.missions.filter(m=>!m.paye).reduce((s,m)=>s+(+m.mt||0),0));
+  const tri=[...act.missions].sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+  $('a-liste').innerHTML=tri.length?tri.map(m=>{const t=MT(m.type),i=esc(m.id),dt=(m.date||'').split('-').reverse().join('/');return `<div class="mis">
+    <div><span class="chip" style="--c:${t.c}">${t.n}</span><div style="font-weight:600;margin-top:4px">${esc(m.desc||'Sans description')}</div><div class="d">${dt}${m.hr?' · '+(+m.hr).toLocaleString('fr-FR')+' h':''} · net ${eurc(netM(m))}</div></div>
+    <b class="num">${eurc(+m.mt||0)}</b>
+    <div class="acts"><button type="button" class="${m.paye?'paye':'attente'}" data-pay="${i}">${m.paye?'✓ Payé':'En attente de paiement'}</button><button type="button" data-mdel="${i}">Supprimer</button></div>
+  </div>`}).join(''):'<p class="vide">Aucune mission pour l\'instant. Ta première arrive bientôt.</p>';
+}
+
+$('m-form').addEventListener('submit',e=>{
+  e.preventDefault();
+  const mt=num($('m-mt').value);if(mt==null||mt<=0){etat('Indique un montant',true);$('m-mt').focus();return}
+  act.missions.push({id:'m'+Date.now().toString(36),date:$('m-date').value||today(),type:$('m-type').value,desc:$('m-desc').value.trim().slice(0,80),mt,hr:num($('m-hr').value),paye:false});
+  save('Mission ajoutée');$('m-desc').value='';$('m-mt').value='';$('m-hr').value='';renderAct();
+});
+$('a-liste').addEventListener('click',e=>{
+  const p=e.target.closest('[data-pay]');
+  if(p){const m=act.missions.find(x=>x.id===p.dataset.pay);if(m){m.paye=!m.paye;save(m.paye?'Paiement noté':'Remis en attente');renderAct()}return}
+  const d=e.target.closest('[data-mdel]');if(!d)return;
+  if(!d.classList.contains('ok')){d.classList.add('ok');d.textContent='Confirmer ?';setTimeout(()=>{if(d.isConnected){d.classList.remove('ok');d.textContent='Supprimer'}},3000);return}
+  act.missions=act.missions.filter(x=>x.id!==d.dataset.mdel);save('Mission supprimée');renderAct();
+});
+$('c-liste').addEventListener('change',e=>{
+  const m=e.target.id.match(/^cc-(.+)$/);if(!m)return;
+  const c=act.checks[m[1]]||(act.checks[m[1]]={});c.ok=e.target.checked;
+  $('ck-'+m[1]).classList.toggle('fait',c.ok);save(c.ok?'Étape cochée':'Étape décochée');renderEtapes();
+});
+$('c-liste').addEventListener('input',e=>{
+  const m=e.target.id.match(/^cn-(.+)$/);if(!m)return;
+  const c=act.checks[m[1]]||(act.checks[m[1]]={});c.note=e.target.value.slice(0,200);save();
+});
+const AS={'a-bic':'bic','a-bnc':'bnc','a-objectif':'objectif'};
+function fillAct(){for(const[id,k]of Object.entries(AS)){const el=$(id);if(el&&document.activeElement!==el)el.value=act[k]??''}}
+document.addEventListener('change',e=>{const k=AS[e.target.id];if(!k)return;const n=num(e.target.value);if(n==null)return;act[k]=n;save('Réglages enregistrés');renderAct()});
+
+load();fillCfg();fillAct();listeBudget();listeEtapes();renderEtapes();renderAct();render();show(onglet);
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 </script>
