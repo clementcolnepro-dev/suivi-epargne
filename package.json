@@ -1,0 +1,1 @@
+{"private":true,"type":"module","scripts":{"build":"esbuild src/cloud.js --bundle --minify --format=iife --target=safari16 --outfile=cloud.js","test":"node --test src/sync.test.js"},"devDependencies":{"esbuild":"^0.28.2","firebase":"^13.5.1"}}

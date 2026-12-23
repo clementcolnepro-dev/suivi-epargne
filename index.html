@@ -232,9 +232,26 @@ tr.now td:first-child{color:var(--acc)}
     </div>
     <p class="mut" style="margin:14px 0 0">Une fois l'objectif du livret atteint, tout part sur le PEA. Le rendement de 7 % est une moyenne historique, pas une garantie.</p>
   </div>
+  <div class="card" id="c-carte" hidden>
+    <h2>Mon compte</h2>
+    <div id="c-out">
+      <p class="mut" style="margin:-4px 0 0">Connecte-toi pour retrouver tes données sur tous tes appareils.</p>
+      <div class="btns"><button id="c-login" type="button">Se connecter avec Google</button></div>
+      <p id="c-err" class="neg" role="alert" style="margin:10px 0 0;font-size:14px"></p>
+    </div>
+    <div id="c-in" hidden>
+      <b id="c-mail" style="overflow-wrap:anywhere"></b>
+      <p id="c-etat" class="mut" role="status" style="margin:2px 0 0"></p>
+      <div id="c-conflit" hidden>
+        <p style="margin:14px 0 0">Les données de ce téléphone et celles de ton compte<span id="c-date"></span> sont différentes. Lesquelles veux-tu garder ? Les autres seront remplacées.</p>
+        <div class="btns"><button id="c-tel" type="button">Garder celles de ce téléphone</button><button id="c-ligne" type="button">Garder celles du compte</button></div>
+      </div>
+      <div class="btns"><button id="c-logout" type="button">Se déconnecter</button></div>
+    </div>
+  </div>
   <div class="card">
     <h2>Sauvegarde</h2>
-    <p class="mut" style="margin:-4px 0 0">Les données restent sur ce téléphone. Exporte une sauvegarde de temps en temps, ou copie les données pour me les envoyer quand on fait le point.</p>
+    <p class="mut" id="sv-txt" style="margin:-4px 0 0">Les données restent sur ce téléphone. Exporte une sauvegarde de temps en temps, ou copie les données pour me les envoyer quand on fait le point.</p>
     <div class="btns">
       <button id="b-copy" type="button"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>Copier les données</button>
       <button id="b-exp" type="button"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg>Exporter une sauvegarde (.json)</button>
@@ -287,7 +304,9 @@ const TRASH='<svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h
 let msgT;const etat=(t,bad)=>{const e=$('etat');e.textContent=(bad?'':'✓ ')+t;e.style.color=bad?'var(--acc)':'';e.classList.add('on');clearTimeout(msgT);msgT=setTimeout(()=>e.classList.remove('on'),1800)};
 
 function load(){try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s){cfg={...DEF,...(s.cfg||{})};reel=s.reel||{};if(s.budget&&Array.isArray(s.budget.items))budget=s.budget;if(VUES.includes(s.onglet))onglet=s.onglet}}catch(e){}}
-function save(msg){try{localStorage.setItem(KEY,JSON.stringify({cfg,reel,budget,onglet}));if(msg)etat(msg)}catch(e){etat("Échec de l'enregistrement",true)}}
+const donnees=()=>JSON.stringify({cfg,reel,budget});
+let vu='';
+function save(msg){try{localStorage.setItem(KEY,JSON.stringify({cfg,reel,budget,onglet}));const x=donnees();if(x!==vu){vu=x;window.epargne.onChange?.()}if(msg)etat(msg)}catch(e){etat("Échec de l'enregistrement",true)}}
 
 function plan(){
   let p=+cfg.pea0,l=+cfg.liv0;const r=(1+cfg.taux/100)**(1/12)-1;
@@ -454,9 +473,16 @@ $('f-imp').addEventListener('change',async e=>{
   e.target.value='';
 });
 
-load();fillCfg();listeBudget();render();show(onglet);
+// Pont utilisé par cloud.js (compte et synchro)
+const DEFAUT=donnees();
+$('sv-txt').dataset.local=$('sv-txt').textContent;
+window.epargne={get:donnees,isDefault:()=>donnees()===DEFAUT,etat,
+  set(t){const s=JSON.parse(t);cfg={...DEF,...(s.cfg||{})};reel=s.reel||{};if(s.budget&&Array.isArray(s.budget.items))budget=s.budget;vu=donnees();save('Données synchronisées');fillCfg();listeBudget();render()}};
+load();vu=donnees();fillCfg();listeBudget();render();show(onglet);
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 </script>
+<script src="firebase-config.js"></script>
+<script src="cloud.js"></script>
 </body>
 </html>
