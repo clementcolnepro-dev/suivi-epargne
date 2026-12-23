@@ -279,9 +279,9 @@ const TYPES=[
   {k:'loisirs',n:'Sport et loisirs',c:'#3b8d99'},
   {k:'autre',n:'Autre',c:'#8a6d3b'}];
 const TY=k=>TYPES.find(t=>t.k===k)||TYPES[TYPES.length-1];
-const DEF_BUDGET={v:2,revenu:2066,items:[
+const DEF_BUDGET={v:3,revenu:2066,items:[
   {id:'b01',type:'logement',nom:'Logement et nourriture',montant:350,fin:''},
-  {id:'b02',type:'abonnements',nom:'Box',montant:148,fin:''},
+  {id:'b02',type:'logement',nom:'Box de stockage',montant:148,fin:''},
   {id:'b03',type:'transport',nom:'Crédit voiture',montant:290,fin:'2027-06'},
   {id:'b04',type:'transport',nom:'Essence',montant:400,fin:''},
   {id:'b05',type:'assurances',nom:'Assurance voiture',montant:210,fin:''},
@@ -307,7 +307,8 @@ const lab=k=>{const[y,m]=k.split('-');return MO[m-1]+' '+y};
 const labL=k=>{const[y,m]=k.split('-');return MOL[m-1]+' '+y};
 const eur=n=>n==null||!isFinite(n)?'—':Math.round(n).toLocaleString('fr-FR')+' €';
 const eurc=n=>n==null||!isFinite(n)?'—':(Math.abs(n-Math.round(n))<.005?Math.round(n).toLocaleString('fr-FR'):n.toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2}))+' €';
-const fixB=b=>{if(!b||b.v!==2||!Array.isArray(b.items)){const n=JSON.parse(JSON.stringify(DEF_BUDGET));if(b&&b.revenu!=null)n.revenu=b.revenu;return n}b.items.forEach(it=>{if(!TYPES.some(t=>t.k===it.type))it.type='autre'});return b};
+const fixB=b=>{if(b&&b.v===2&&Array.isArray(b.items)){const x=b.items.find(i=>i.id==='b02');if(x&&x.nom==='Box'){x.nom='Box de stockage';x.type='logement'}b.v=3}
+  if(!b||b.v!==3||!Array.isArray(b.items)){const n=JSON.parse(JSON.stringify(DEF_BUDGET));if(b&&b.revenu!=null)n.revenu=b.revenu;return n}b.items.forEach(it=>{if(!TYPES.some(t=>t.k===it.type))it.type='autre'});return b};
 const num=v=>{if(v===''||v==null)return null;const n=Number(String(v).replace(',','.'));return isFinite(n)?n:null};
 const d=new Date();const cur=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');
 const addM=(k,n)=>{let[y,m]=k.split('-').map(Number);m+=n;while(m>12){m-=12;y++}return y+'-'+String(m).padStart(2,'0')};
