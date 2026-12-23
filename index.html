@@ -274,7 +274,7 @@ tr.now td:first-child{color:var(--acc)}
     <form class="mform" id="m-form">
       <label>Date<input id="m-date" type="date"></label>
       <label>Type<select id="m-type"></select></label>
-      <label class="w">Description<input id="m-desc" placeholder="ex. Cours à Lucas, prises chez M. Durand"></label>
+      <label class="w">Description<input id="m-desc" placeholder="ex. Prises chez M. Durand, portail à ressouder"></label>
       <label>Montant facturé (€)<input id="m-mt" type="number" inputmode="decimal" step="0.01"></label>
       <label>Heures passées<input id="m-hr" type="number" inputmode="decimal" step="0.25"></label>
       <button type="submit">Ajouter la mission</button>
@@ -315,10 +315,9 @@ tr.now td:first-child{color:var(--acc)}
     <h2>Activité en plus</h2>
     <div class="form">
       <label>Objectif net par mois (€)<input id="a-objectif" type="number" inputmode="decimal"></label>
-      <label>Cotisations dépannage, soudure (%)<input id="a-bic" type="number" inputmode="decimal" step="0.1"></label>
-      <label>Cotisations cours particuliers (%)<input id="a-bnc" type="number" inputmode="decimal" step="0.1"></label>
+      <label>Taux de cotisations (%)<input id="a-bic" type="number" inputmode="decimal" step="0.1"></label>
     </div>
-    <p class="mut" style="margin:14px 0 0">Taux 2026 sans ACRE : 21,2 % pour les prestations artisanales (BIC), 25,6 % pour les cours (BNC). Avec l'ACRE, mets 15,9 % et 19,2 % la première année.</p>
+    <p class="mut" style="margin:14px 0 0">Taux 2026 pour les prestations artisanales (BIC) : 21,2 %. Avec l'ACRE, mets 15,9 % la première année.</p>
   </div>
   <div class="card">
     <h2>Sauvegarde</h2>
@@ -578,7 +577,6 @@ $('f-imp').addEventListener('change',async e=>{
 const MTYPES=[
   {k:'depannage',n:'Dépannage / bricolage',r:'bic',c:'#2f6fbe'},
   {k:'soudure',n:'Soudure',r:'bic',c:'#8a6d3b'},
-  {k:'cours',n:'Cours particuliers',r:'bnc',c:'#7a4fa3'},
   {k:'autre',n:'Autre',r:'bic',c:'#6e675e'}];
 const MT=k=>MTYPES.find(t=>t.k===k)||MTYPES[MTYPES.length-1];
 const DEF_ACT={missions:[],checks:{},bic:21.2,bnc:25.6,objectif:450};
@@ -587,35 +585,34 @@ const fixA=a=>{const n=JSON.parse(JSON.stringify(DEF_ACT));if(!a||typeof a!=='ob
 const ETAPES=[
  {t:'Avant de créer',l:[
   {id:'contrat',n:"Relire mon contrat d'apprentissage",i:"Chercher une clause d'exclusivité ou de non-concurrence. Sans clause, le cumul est permis. Ne pas faire concurrence à GE."},
-  {id:'activites',n:'Choisir mes activités',i:"Principale : petits travaux d'électricité et dépannage (artisanal, BIC, 21,2 %). Secondaire : cours particuliers (BNC, 25,6 %). Une seule micro-entreprise peut avoir les deux."},
+  {id:'activites',n:'Choisir mes activités',i:"Petits travaux de bricolage et d'électricité, dépannage, et petits travaux de soudure. Ce sont des prestations artisanales (BIC, 21,2 %). Décris-les assez largement dans la déclaration."},
   {id:'qualif',n:"Vérifier ma qualification pour l'électricité",i:"L'électricité est une activité réglementée : ton BTS Électrotechnique fait office de justificatif. Garde une copie du diplôme."},
   {id:'nom',n:'Choisir un nom commercial (facultatif)',i:'Sinon, l\'entreprise porte ton nom suivi de « EI ».'}]},
  {t:'Créer la micro-entreprise',l:[
   {id:'inpi',n:'Faire la déclaration en ligne',i:'Sur formalites.entreprises.gouv.fr (guichet unique de l\'INPI). Gratuit, environ 1 h. Méfie-toi des sites payants qui imitent le service.'},
   {id:'acre',n:"Demander l'ACRE",i:"Case à cocher pendant la déclaration. Pour une création depuis juillet 2026, tes cotisations baissent d'un quart pendant environ un an : 15,9 % au lieu de 21,2 % en BIC."},
-  {id:'vl',n:'Décider pour le versement libératoire',i:"Option pour payer l'impôt avec les cotisations (+1,7 % en BIC, +2,2 % en BNC). Intéressant si tu paies peu d'impôt. On peut en parler avant de cocher."},
+  {id:'vl',n:'Décider pour le versement libératoire',i:"Option pour payer l'impôt avec les cotisations (+1,7 % du chiffre d'affaires). Intéressant si tu paies peu d'impôt. On peut en parler avant de cocher."},
   {id:'siret',n:'Recevoir mon numéro SIRET',i:"Arrive par courrier ou e-mail sous 1 à 4 semaines. Note-le ici."}]},
  {t:'Juste après la création',l:[
   {id:'urssaf',n:'Activer mon compte URSSAF',i:'Sur autoentrepreneur.urssaf.fr. Choisis une déclaration mensuelle ou trimestrielle, et déclare même quand le chiffre d\'affaires est à 0.'},
   {id:'banque',n:'Ouvrir un compte bancaire dédié',i:'Fortement conseillé dès le début, obligatoire si tu dépasses 10 000 € de chiffre d\'affaires deux années de suite. Un compte pro en ligne gratuit suffit.'},
   {id:'rcpro',n:'Souscrire une RC pro',i:'Indispensable pour intervenir chez des clients. Compare 2 ou 3 devis et note l\'assureur et le prix.'},
-  {id:'decennale',n:'Décider pour la garantie décennale',i:"Obligatoire pour des travaux d'installation (tableau, création de circuits). Pas nécessaire pour du petit dépannage ou des cours. Si tu ne la prends pas, refuse les gros chantiers."},
+  {id:'decennale',n:'Décider pour la garantie décennale',i:"Obligatoire pour des travaux d'installation (tableau, création de circuits). Pas nécessaire pour du petit dépannage ou de la petite réparation. Si tu ne la prends pas, refuse les gros chantiers."},
   {id:'factu',n:'Choisir un outil de facturation',i:'Il doit pouvoir recevoir les factures électroniques (obligatoire depuis septembre 2026) et les émettre (obligatoire dès septembre 2027). Beaucoup de comptes pro l\'incluent.'},
   {id:'mentions',n:'Préparer mon modèle de facture',i:'Mentions clés : nom + « EI », SIRET, adresse, date, numéro de facture, détail de la prestation, et « TVA non applicable, art. 293 B du CGI ».'},
   {id:'recettes',n:'Tenir mon livre des recettes',i:'Obligatoire : chaque paiement reçu, avec la date, le client et le mode de paiement. L\'onglet « Mes missions » t\'y aide.'},
   {id:'cfe',n:'Faire la déclaration de CFE',i:'Formulaire 1447-C-SD sur impots.gouv (espace pro), avant le 31 décembre de l\'année de création. Exonération la première année.'}]},
  {t:'Trouver des clients',l:[
-  {id:'superprof',n:'Créer mon profil de cours',i:'Superprof ou équivalent. Mets en avant le BTS, l\'expérience chez GE et une photo propre.'},
-  {id:'appli',n:"M'inscrire sur une appli de services",i:'Yoojo, StarOfService… Commence par des catégories simples : luminaires, prises, montage de meubles.'},
+  {id:'appli',n:"M'inscrire sur une appli de services",i:'Yoojo, StarOfService… Commence par des catégories simples : luminaires, prises, montage de meubles, petites réparations. Mets en avant ton BTS et ton titre pro de soudeur.'},
   {id:'reseau',n:'Prévenir mon entourage',i:'Famille, voisins, collègues, groupes Facebook de ta commune. Les premiers clients viennent presque toujours de là.'},
-  {id:'sap',n:'Me renseigner sur les services à la personne',i:'Une déclaration SAP permet à tes clients particuliers d\'avoir 50 % de crédit d\'impôt (cours à domicile, petit bricolage). Gros argument commercial, mais des conditions s\'appliquent : on vérifiera ensemble.'}]}
+  {id:'sap',n:'Me renseigner sur les services à la personne',i:'Une déclaration SAP permet à tes clients particuliers d\'avoir 50 % de crédit d\'impôt (petit bricolage à domicile). Gros argument commercial, mais des conditions s\'appliquent : on vérifiera ensemble.'}]}
 ];
 const allE=ETAPES.flatMap(g=>g.l);
 
 $('m-type').innerHTML=MTYPES.map(t=>`<option value="${t.k}">${t.n}</option>`).join('');
 const today=()=>{const x=new Date();return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
 $('m-date').value=today();
-const taux=m=>(MT(m.type).r==='bnc'?+act.bnc:+act.bic)/100;
+const taux=m=>(+act.bic)/100;
 const netM=m=>(+m.mt||0)*(1-taux(m));
 
 function listeEtapes(){
@@ -675,7 +672,7 @@ $('c-liste').addEventListener('input',e=>{
   const m=e.target.id.match(/^cn-(.+)$/);if(!m)return;
   const c=act.checks[m[1]]||(act.checks[m[1]]={});c.note=e.target.value.slice(0,200);save();
 });
-const AS={'a-bic':'bic','a-bnc':'bnc','a-objectif':'objectif'};
+const AS={'a-bic':'bic','a-objectif':'objectif'};
 function fillAct(){for(const[id,k]of Object.entries(AS)){const el=$(id);if(el&&document.activeElement!==el)el.value=act[k]??''}}
 document.addEventListener('change',e=>{const k=AS[e.target.id];if(!k)return;const n=num(e.target.value);if(n==null)return;act[k]=n;save('Réglages enregistrés');renderAct()});
 
